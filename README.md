@@ -3,13 +3,13 @@
 **Patients speak (Kinyarwanda or English). Doctors receive a structured brief before the patient walks in.**
 Eleza uses **Firebase AI Logic hybrid inference** so clinical text is processed **on-device with Gemini Nano** whenever the kiosk can, and falls back to **Gemini in the cloud** when it can't — step by step, with safety rules the browser can't override.
 
-|                        |                                                                                 |
-| ---------------------- | ------------------------------------------------------------------------------- |
-| **Demo video (3 min)** | _TODO: YouTube link_                                                            |
-| **Live app**           | [eleza-b2be6.web.app](https://eleza-b2be6.web.app) — see [Try it](#try-it-judges) |
-| **Platform**           | Web (Chrome desktop) · Firebase AI Logic + Gemini Nano                          |
-| **Firebase**           | AI Logic (hybrid) · App Check · Remote Config (client **and** server) · Hosting |
-| **License**            | [Apache 2.0](LICENSE)                                                           |
+|                        |                                                                                               |
+| ---------------------- | --------------------------------------------------------------------------------------------- |
+| **Demo video (3 min)** | _TODO: YouTube link_                                                                          |
+| **Live app**           | [eleza-b2be6.web.app](https://eleza-b2be6.web.app) — see the [Try it](#try-it-judges) section |
+| **Platform**           | Web (Chrome desktop) · Firebase AI Logic + Gemini Nano                                        |
+| **Firebase**           | AI Logic (hybrid) · App Check · Remote Config (client **and** server) · Hosting               |
+| **License**            | [Apache 2.0](LICENSE)                                                                         |
 
 ---
 
@@ -25,7 +25,11 @@ Digital intake tools exist, but they are **text-based**: they assume literacy, a
 
 **2. Triage + routing.** When it has enough information, Eleza scores urgency (HIGH / MEDIUM / LOW), assigns a department and queue number, tells the patient where to go (spoken and on screen), and sends an SMS with their queue assignment.
 
-**3. Doctor dashboard.** Before the patient walks in, the doctor sees a **structured brief**: chief complaint, symptoms, duration, severity, red flags, a short factual narrative, key findings, the full transcript and the audio clips. Hospital and platform admins manage facilities, doctors, rooms and queues.
+**3. Doctor dashboard.** Before the patient walks in, the doctor sees a **structured brief**: chief complaint, symptoms, duration, severity, red flags, a short factual narrative, key findings, the full transcript and the audio clips. The doctor can then assign the patient to a consultation room.
+
+**4. Hospital admin dashboard.** Each hospital's admin sees its doctors, patients and rooms in one place, adds and edits doctors (who receive their login details by email), adds rooms and marks them active, inactive or under maintenance.
+
+**5. Platform admin dashboard.** The platform admin oversees every hospital: creates and edits facilities, adds hospital admins and registers doctors (the hospital confirms by email before the account is created), and sees how each session's AI steps ran, on-device or in the cloud.
 
 Eleza is a **supervised support tool, not a diagnostic system**: it never names a disease or gives medical advice to the patient, and every brief is reviewed by a clinician.
 
