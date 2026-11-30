@@ -5,7 +5,7 @@ Eleza uses **Firebase AI Logic hybrid inference** so clinical text is processed 
 
 |                        |                                                                                               |
 | ---------------------- | --------------------------------------------------------------------------------------------- |
-| **Demo video (3 min)** | _TODO: YouTube link_                                                                          |
+| **Demo video** | [Watch on YouTube](https://www.youtube.com/watch?v=eytoW0B4a8g) |
 | **Live app**           | [eleza-b2be6.web.app](https://eleza-b2be6.web.app) — see the [Try it](#try-it-judges) section |
 | **Platform**           | Web (Chrome desktop) · Firebase AI Logic + Gemini Nano                                        |
 | **Firebase**           | AI Logic (hybrid) · App Check · Remote Config (client **and** server) · Hosting               |
@@ -29,12 +29,21 @@ Digital intake tools exist, but they are **text-based**: they assume literacy, a
 
 **4. Hospital admin dashboard.** Each hospital's admin sees its doctors, patients and rooms in one place, adds and edits doctors (who receive their login details by email), adds rooms and marks them active, inactive or under maintenance.
 
-**5. Platform admin dashboard.** The platform admin oversees every hospital: creates and edits facilities, adds hospital admins and registers doctors (the hospital confirms by email before the account is created), and sees how each session's AI steps ran, on-device or in the cloud.
+**5. Platform admin dashboard.** The platform admin oversees every hospital: creates and edits facilities, adds each hospital's admin, and sees how each session's AI steps ran, on-device or in the cloud.
+
+**Who can create accounts.** Nobody can sign themselves up. Only the platform admin creates facilities and hospital admins, and a hospital admin can only add doctors to their own hospital; requests for any other hospital are refused. New doctors receive their login details by email.
 
 Eleza is a **supervised support tool, not a diagnostic system**: it never names a disease or gives medical advice to the patient, and every brief is reviewed by a clinician.
 
-<!-- TODO screenshots: kiosk with On-device/Cloud badges · completion screen · doctor brief · Remote Config console
-![Kiosk](docs/images/kiosk.png) ![Doctor brief](docs/images/brief.png) -->
+<p align="center">
+  <img src="Assests/device-configuration-screen.png" width="48%" alt="Device setup: choose Patient Kiosk or Healthcare Provider">
+  <img src="Assests/eleza_confirmation-screen.png" width="48%" alt="Kiosk during a session, with the On-device / Cloud badges">
+</p>
+<p align="center">
+  <img src="Assests/eleza-patient-directions-ER.png" width="70%" alt="Completion screen in Kinyarwanda: emergency priority, queue number and directions">
+</p>
+
+*Left: each device is set up as a patient kiosk or a staff dashboard. Right: the kiosk mid-session, with the Gemini Nano status and a badge showing where the last AI step ran. Below: a Kinyarwanda patient with red-flag symptoms is sent to Emergency with a queue number.*
 
 ---
 
@@ -137,6 +146,12 @@ Required by Firebase AI Logic and activated before any AI call ([`main.dart`](fr
 ### 6. Visible hybrid behaviour
 
 With `kiosk_show_ai_details` on, the kiosk shows the Nano status and a live **On-device / Cloud** badge for each step, and the completion screen lists how every step was processed. The platform admin sees the same per-session trace on the patient page; the backend stores an `ai_summary` (on-device share, cloud fallbacks) with every brief.
+
+<p align="center">
+  <img src="Assests/smoketest-pipeline-runs.png" width="85%" alt="Smoke test: every AI step with its source, latency and fallback reason">
+</p>
+
+*The developer smoke test runs every clinical step and shows where it ran (`on_device` or `in_cloud`), how long it took, and why it fell back. In this run Nano was busy, so the on-device steps fell back to the cloud (`device_slow`) and the patient still got an answer in about a second.*
 
 ### Firebase products used
 
